@@ -1,23 +1,40 @@
-# hrztb — Barra de Tarefas estilo macOS para Windows (em Rust)
+# hrztb
 
-Aplicativo leve escrito em **Rust + Tauri v2** que traz para o Windows a experiência completa da barra do macOS:
+Barra de tarefas flutuante, modular e leve para **Windows 10/11**, escrita em **Rust + Tauri v2**, inspirada no visual do **macOS** e na barra inteligente do **[Lucent](https://github.com/Ayoub-Yone/Lucent)**.
 
-- **Menu Bar (topo):** registrada como `AppBar` nativa do Windows (`SHAppBarMessage`) para que janelas maximizadas não fiquem por baixo, com efeito Acrylic, nome do app ativo em tempo real, indicadores de bateria, Wi-Fi, volume e relógio no formato macOS.
-- **Dock (embaixo):** barra flutuante translúcida com efeito **magnification (zoom senoidal)**, ícones reais extraídos dos aplicativos do Windows, indicador de apps abertos, animação de bounce ao abrir, menu de contexto (fixar/desafixar/fechar), auto-ocultar inteligente e Lixeira dinâmica.
-- **Control Center:** painel flutuante com controle real de volume (Windows Core Audio), toggles de Barra Nativa, Auto-Ocultar Dock, Zoom no Dock e atalhos rápidos do sistema.
-- **Proteção da barra nativa:** oculta `Shell_TrayWnd` enquanto ativo e restaura automaticamente ao sair, via ícone na bandeja do sistema (System Tray) ou `Ctrl+C`.
+## Recursos
+
+- **Barra única flutuante em vidro escuro:** registrada como `AppBar` inferior do Windows (`SHAppBarMessage`) para que janelas maximizadas encaixem logo acima dela.
+- **Botão Iniciar + Apps fixados e abertos:** ícones reais extraídos dos aplicativos do Windows, indicador de janela ativa/em foco e menu de contexto (fixar, desafixar, nova janela, fechar).
+- **Busca integrada:** campo `Pesquisar ou abrir` direto na barra para focar janelas abertas ou abrir apps/comandos.
+- **Widgets em tempo real (backend 100% Rust / Win32):**
+  - **Mídia:** controles de reproduzir/pausar, anterior e próxima.
+  - **Calendário:** badge com dia da semana e data atual.
+  - **RAM e CPU:** monitoramento em tempo real via Win32 (`GlobalMemoryStatusEx` e `GetSystemTimes`).
+  - **Volume:** controle via Windows Core Audio (scroll do mouse ajusta o volume, clique silencia).
+  - **Idioma do teclado:** layout ativo via `GetKeyboardLayout`.
+  - **Relógio e data** + **Control Center** flutuante com toggles rápidos.
+- **Proteção da barra nativa:** oculta a barra padrão do Windows enquanto ativo e a restaura automaticamente ao sair ou pelo ícone na bandeja do sistema (System Tray).
 
 ## Como executar
 
-### Modo desenvolvimento
+```powershell
+.\run.ps1
+```
+
+Ou diretamente via Tauri CLI (com Rust e MinGW-w64 no `PATH`):
+
 ```powershell
 npm run tauri dev
 ```
 
-### Gerar executável otimizado (Release)
+### Build de produção (Release)
+
 ```powershell
 npm run tauri build
 ```
-O executável final ficará em `src-tauri\target\release\hrztb.exe`.
 
-> **Dica:** caso queira restaurar a barra de tarefas padrão do Windows a qualquer momento, clique no ícone do **Control Center** (canto superior direito) e desative **Barra Nativa**, ou clique com o botão direito no ícone **hrztb** na bandeja do sistema -> **Restaurar barra do Windows**.
+## Inspirações
+
+- **[Lucent](https://github.com/Ayoub-Yone/Lucent)** — inspiração principal para o formato de barra flutuante única com widgets modulares.
+- **macOS (Dock & Control Center)** — inspiração estética para translucidez, organização limpa e painel de controle rápido.
